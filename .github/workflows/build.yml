@@ -1,7 +1,5 @@
 name: Build APK from zip
 on:
-  push:
-    paths: ['SnapSift.zip']
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,27 +8,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q SnapSift.zip -d project
       - name: Restore signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           test -n "$KEYSTORE_BASE64" || { echo "::error::KEYSTORE_BASE64 secret is missing"; exit 1; }
-          echo "$KEYSTORE_BASE64" | base64 -d > project/release.keystore
+          echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: gradle -p project assembleRelease
+      - run: gradle assembleRelease
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      - name: Rename APK
+        run: cp app/build/outputs/apk/release/*.apk SnapSift.apk
       - uses: actions/upload-artifact@v4
-        with: { name: SnapSift-release, path: project/app/build/outputs/apk/release/*.apk }
+        with: { name: SnapSift-release, path: SnapSift.apk }
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v2.3.${{ github.run_number }}
           name: SnapSift v2.3.${{ github.run_number }}
-          files: project/app/build/outputs/apk/release/*.apk
+          files: SnapSift.apk
           fail_on_unmatched_files: true
