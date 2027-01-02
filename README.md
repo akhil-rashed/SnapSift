@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/logo.svg" width="110" alt="logo"></p>
 <h1 align="center">SnapSift</h1>
 <p align="center">Your screenshots, finally findable.</p>
-<p align="center"><a href="https://github.com/akhil-rashed/SnapShift/releases"><b>Download SnapSift.apk</b></a> · Android 11 or newer</p>
+<p align="center"><a href="https://github.com/akhil-rashed/SnapSift/releases"><b>Download SnapSift.apk</b></a> · Android 11 or newer</p>
 
 SnapSift is an offline screenshot organizer for Android that turns a cluttered gallery into a searchable library. "Snap" stands for your screenshots, and "Sift" means to sort through and pick out what matters.
 
