@@ -110,13 +110,6 @@ Recent and search, Scan screenshots, SnapSift home, Latest code, Quick tags, Sha
 - Lens bending on bars and popups needs Android 13 or newer and blur turned on
 - Battery savers can delay background analysis
 
-## Build
-
-1. Put `SnapSift.zip` in the repository root.
-2. Put the workflow at `.github/workflows/build.yml`.
-3. Add the secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`.
-4. Open **Actions**, choose **Build APK from zip** and press **Run workflow**. The release contains `SnapSift.apk`.
-
 ## Developer
 
 Akhil Rashed · [@akhil-rashed](https://github.com/akhil-rashed)
