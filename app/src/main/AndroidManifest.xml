@@ -1,0 +1,51 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+  <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <application android:allowBackup="false" android:label="SnapSift" android:icon="@drawable/icon" android:theme="@style/App">
+    <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|uiMode|keyboardHidden" android:windowSoftInputMode="adjustResize">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <receiver android:name=".RecentWidget" android:label="Recent and search" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/recent"/>
+    </receiver>
+    <receiver android:name=".ScanWidget" android:label="Scan screenshots" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/scan"/>
+    </receiver>
+    <receiver android:name=".HomeWidget" android:label="SnapSift home" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/home"/>
+    </receiver>
+    <receiver android:name=".OtpWidget" android:label="Latest code" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/otp"/>
+    </receiver>
+    <receiver android:name=".TagsWidget" android:label="Quick tags" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/tags"/>
+    </receiver>
+    <receiver android:name=".ShareWidget" android:label="Share latest" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/share"/>
+    </receiver>
+    <receiver android:name=".LatestWidget" android:label="Latest screenshot" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/latest"/>
+    </receiver>
+    <receiver android:name=".SearchWidget" android:label="Search bar" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/search"/>
+    </receiver>
+    <receiver android:name=".StatsWidget" android:label="Screenshot stats" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/stats"/>
+    </receiver>
+    <receiver android:name=".NoteWidget" android:label="Latest note" android:exported="false">
+      <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+      <meta-data android:name="android.appwidget.provider" android:resource="@xml/note"/>
+    </receiver>
+  </application>
+</manifest>
